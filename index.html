@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="img/favicon.png" type="image/x-icon">
+
+    <title>Controle Estoque - MVP</title>
+</head>
+<body>
+    <header>
+        <div id="title">
+            <h1>Controle insumos<sup>MVP</sup></h1>
+        </div>
+
+    </header>
+    <main>
+        <div class="container">
+            <!-- Tela de login -->
+            <section id="loginScreen" aria-label="Tela de login">
+                <img src="img/login.jpg" alt="Imagem de cozinha Login" class="bg-image">
+                
+                <div class="form-overlay">
+                    <h2>Login</h2>
+                    <div id="loginMessage" class="message hidden"></div>
+                    <div class="form-group">
+                  
+                        <input type="email" id="loginEmail" placeholder="seu@email.com" required>
+                    </div>
+                    <div class="form-group">
+                       
+                        <input type="password" id="loginPassword" placeholder="Senha" required>
+                    </div>
+                    <button onclick="login()">Entrar</button>
+                    <div class="toggle-link">Não tem cadastro? Cadastre-se <a  id="registerLink" onclick="showScreen('registerScreen')">aqui!</a></div>
+
+
+                    <span>Deixei isso só para a navegação entre as páginas sem a api</span>
+                    <div class="toggle-link"><a id="noLogin" onclick="showScreen('productsScreen')">Acessar sem login</a></div>
+                </div>
+            </section>
+
+
+            <!-- tela de cadastro -->
+            <section id="registerScreen" class="hidden" aria-label="Tela de cadastro">
+                <img src="img/cadastro.jpg" alt="Imagem cozinha cadastro" class="bg-image">
+
+                <div class="form-overlay">
+                    <h2>Cadastro</h2>
+                    <div id="registerMessage" class="message hidden"></div>
+
+                    <div class="form-group">
+                        <label for="registerName">Nome</label>
+                        <input type="text" id="registerName" placeholder="Seu nome" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerLastname">Sobrenome</label>
+                        <input type="text" id="registerLastname" placeholder="Seu sobrenome" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerEmail">E-mail</label>
+                        <input type="email" id="registerEmail" placeholder="seu@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerDepartment">Setor</label>
+                        <select id="registerDepartment" required>
+                            <option value="">Selecione seu setor</option>
+                            <option value="bar">Bar</option>
+                            <option value="cozinha">Cozinha</option>
+                            <option value="salao">Salão</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerPassword">Senha</label>
+                        <input type="password" id="registerPassword" placeholder="Sua senha" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerPasswordConfirm">Confirme sua senha</label>
+                        <input type="password" id="registerPasswordConfirm" placeholder="Confirme sua senha" required>
+                    </div>
+
+                    <button onclick="register()" class="btn-secondary">Cadastrar</button>
+                    <div class="toggle-link">Já tem conta? Faça o <a id="loginLink" onclick="showScreen('loginScreen')">login</a>
+                    </div>
+                </div>
+            </section>
+
+
+                
+                <!-- Tela de produtos -->
+            <section id="productsScreen" class="hidden" aria-label="Sistema de gerenciamento de insumos para restaurante">
+                <img src="img/produtos.jpg" alt="Banner imagem cozinha" class="bg-image">
+
+                <div class="form-overlay">
+                    <div class="header-products">
+                        <h2>Produtos</h2>
+                    <button onclick="logout()" class="btn-danger">Sair</button>
+                    </div>
+                    <div id="productMessage" class="message hidden"></div>
+                    <div class="form-group">
+                        <label for="productName">Nome do produto</label>
+                        <input type="text" id="productName" placeholder="Nome do produto" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productCategory">Categoria</label>
+                        <select id="productCategory" required>
+                            <option value="">Selecione uma categoria</option>
+                            <option value="alimento">Alimento</option>
+                            <option value="bebida">Bebida</option>
+                            <option value="limpeza">Limpeza</option>
+                            <option value="outros">Outros</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productQuantity">Quantidade</label>
+                        <input type="number" id="productQuantity" placeholder="Quantidade de produto" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productUnit">Unidade</label>
+                        <select id="productUnit" required>
+                            <option value="">Selecione uma unidade de medida</option>
+                            <option value="quilos">Quilos</option>
+                            <option value="gramas">Gramas</option>
+                            <option value="litros">Litros</option>
+                            <option value="mililitros">Mililitros</option>
+                            <option value="unidade">Unidade</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productExpiration">Validade</label>
+                        <input type="date" id="productExpiration" required>
+                    </div>
+                    
+                    <button onclick="addProduct()" class="btn-secondary">Adicionar Produto</button>
+                    
+                    <div class="product-list-container">
+                        <h3>Lista de produtos</h3>
+                        <div id="productList"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="scripts.js"></script>
+</body>
+</html>

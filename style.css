@@ -1,0 +1,306 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: tahoma;
+    height: 100vh;
+    overflow: hidden;
+}
+
+header {
+    background: linear-gradient(135deg, #1a73e8, #0d47a1);
+    text-align: center;
+    color: white;
+    padding: 20px 40px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+}
+
+#title h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+#title sup {
+    font-size: 14px;
+    background-color: rgba(255,255,255,0.2);
+    padding: 2px 10px;
+    border-radius: 10px;
+    margin-left: 3px;
+}
+
+main {
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    padding-top: 60px;
+    width: 100vh;
+    height: 100vh;
+}
+
+section {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.bg-image {
+    position: absolute;
+    top: 0;
+    left:0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: 0;
+    filter: blur(3px);
+}
+
+.form-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+}
+
+#loginScreen h2{
+    color: white;
+    font-size: 28px;
+    margin-bottom: 25px;
+} 
+
+#loginScreen input {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    margin-bottom: 12px;
+    background: rgba(255,255,255, 0.85);
+}
+
+
+
+/* #loginScreen input:focus */
+
+#loginScreen button {
+    width: 100%;
+    padding: 14px;
+    background: #1a73e8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+#loginScreen button:hover {
+    background: #1557b0;
+}
+
+.toggle-link {
+    padding-top: 10px;
+    color: white;
+}
+
+span {
+    color: white; 
+    padding-top: 20px;
+    border-top: 10px;
+    display: block;
+    font-size: 11px;
+    font-weight: italic;
+}
+
+#noLogin {
+    cursor: pointer;
+    color: #1a73e8;  
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+#registerLink {
+    cursor: pointer;
+    color: #1557b0;
+    font-weight: bold;
+}
+
+
+
+/* Tela cadastro */
+#registerScreen h2 {
+    color: white;
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+#registerSceen label {
+    display: block;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 5px;
+    text-align: left;
+}
+
+#registerScreen input {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    margin-bottom: 12px;
+    background: rgba(255,255,255, 0.85);
+}
+
+#registerScreen button {
+    width: 100%;
+    padding: 14px;
+    background: #1a73e8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+#loginLink {
+    cursor: pointer;
+    color: #1557b0;
+    font-weight: bold;
+}
+
+
+
+
+/* produtos */
+#productsScreen .header-products {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-direction: column;
+}
+
+#products .header-products h2 {
+    color: white;
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+#productsScreen .header-products button {
+    width: 100%;
+    padding: 14px;
+    background: red;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+#productsScreen label {
+    display: block;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 5px;
+    text-align: left;
+}
+
+#productsScreen input {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    margin-bottom: 12px;
+    background: rgba(255,255,255, 0.85);
+}
+
+#productsScreen .btn-secondary {
+    width: 100%;
+    padding: 14px;
+    background: #1a73e8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+#productsScreen .btn-secondary:hover {
+    background: #1557b0;
+}
+
+
+
+.product-list-container {
+    margin-top: 25px;
+    padding-top: 18px;
+}
+
+.product-list-container h3 {
+    color: white;
+    margin-bottom: 12px;
+}
+
+.product-item {
+    background: rgba(255, 255,255, 0.85);
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.product-item .product-name{
+    font-weight: bold;
+    color: #1a73e8;
+}
+
+.product-item .product-details {
+    font-size: 12px;
+    color: #555;
+    margin-top: 3px;
+}
+
+product-item .btn-delete {
+    background: red;
+    color: white;
+    border: none;
+    padding: 5px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.product-item .btn-delete:hover {
+    background: #d33426;
+}
+
+.hidden {
+    display: none !important
+}
